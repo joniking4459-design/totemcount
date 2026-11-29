@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -q totemcount-26.2-source.zip -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -12,8 +13,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.5.1"
-      - run: gradle build
+      - run: cd proj && gradle build
+      - run: unzip -l proj/build/libs/*[0-9].jar | grep -c "TotemCountClient"
       - uses: actions/upload-artifact@v4
         with:
           name: totemcount-jar
-          path: build/libs/*.jar
+          path: proj/build/libs/*[0-9].jar
